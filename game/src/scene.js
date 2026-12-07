@@ -36,6 +36,8 @@ function drawSky(ctx, t) {
   const stars = [
     [60, 60], [180, 40], [300, 90], [430, 50], [560, 80], [700, 45],
     [820, 90], [1120, 60], [1210, 110], [120, 150], [520, 130], [900, 150],
+    [240, 130], [380, 170], [660, 120], [780, 170], [1020, 140], [1180, 180],
+    [40, 220], [1240, 200], [960, 60], [150, 100],
   ];
   for (const [x, y] of stars) {
     const tw = 0.5 + 0.5 * Math.sin(t / 500 + x);
@@ -45,6 +47,20 @@ function drawSky(ctx, t) {
     ctx.fill();
   }
   ctx.globalAlpha = 1;
+  // crescent moon
+  ctx.fillStyle = "#fdf6d8";
+  ctx.beginPath();
+  ctx.arc(1150, 82, 26, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#2b1e4f";
+  ctx.beginPath();
+  ctx.arc(1162, 74, 22, 0, Math.PI * 2);
+  ctx.fill();
+  const moonGlow = ctx.createRadialGradient(1150, 82, 10, 1150, 82, 60);
+  moonGlow.addColorStop(0, "rgba(253,246,216,0.35)");
+  moonGlow.addColorStop(1, "rgba(253,246,216,0)");
+  ctx.fillStyle = moonGlow;
+  ctx.fillRect(1090, 22, 120, 120);
 }
 
 function drawDistantTown(ctx) {
@@ -110,6 +126,72 @@ function drawWarung(ctx, t) {
   ctx.fill();
   ctx.fillStyle = "#a34a35";
   ctx.fillRect(140, 252, 1000, 8);
+  // roof tile lines
+  ctx.strokeStyle = "rgba(0,0,0,0.25)";
+  ctx.lineWidth = 2;
+  for (const y of [214, 230, 246]) {
+    ctx.beginPath();
+    ctx.moveTo(170, y); ctx.lineTo(1110, y);
+    ctx.stroke();
+  }
+  // menu board on the left wall
+  ctx.fillStyle = "#3a2415";
+  roundRect(ctx, 208, 286, 128, 92, 8);
+  ctx.fill();
+  ctx.strokeStyle = "#e8a34c";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#ffd678";
+  ctx.font = "bold 15px serif";
+  ctx.textAlign = "center";
+  ctx.fillText("MENU", 272, 308);
+  ctx.fillStyle = "#f4e3c2";
+  ctx.font = "13px serif";
+  ctx.fillText("Soto Ayam", 272, 330);
+  ctx.fillText("Nasi Goreng", 272, 348);
+  ctx.fillText("Es Teh Manis", 272, 366);
+  ctx.textAlign = "left";
+  // hanging basket of oranges
+  ctx.strokeStyle = "#2c1a0e";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(452, 258); ctx.lineTo(452, 296);
+  ctx.stroke();
+  ctx.fillStyle = "#8a5a33";
+  ctx.beginPath();
+  ctx.ellipse(452, 312, 30, 14, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#e2703a";
+  for (const [ox, oy] of [[-14, 300], [0, 296], [14, 300], [-7, 308], [8, 308]]) {
+    ctx.beginPath();
+    ctx.arc(452 + ox, oy, 7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // hanging chili strings, right wall
+  for (const cx of [1052, 1072]) {
+    ctx.strokeStyle = "#2c1a0e";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, 258); ctx.lineTo(cx, 332);
+    ctx.stroke();
+    ctx.fillStyle = "#c0392b";
+    for (let i = 0; i < 5; i++) {
+      ctx.beginPath();
+      ctx.ellipse(cx, 272 + i * 14, 4, 7, 0.15, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  // warm light pools on the wall under the bulbs
+  for (const [x, y] of [[300, 330], [430, 345], [560, 350], [690, 348], [820, 340], [950, 322]]) {
+    const pool = ctx.createRadialGradient(x, y, 4, x, y, 60);
+    pool.addColorStop(0, "rgba(255,205,110,0.20)");
+    pool.addColorStop(1, "rgba(255,205,110,0)");
+    ctx.fillStyle = pool;
+    ctx.fillRect(x - 60, y - 60, 120, 120);
+  }
+  // dark wainscot band at the bottom of the wall
+  ctx.fillStyle = "rgba(0,0,0,0.22)";
+  ctx.fillRect(180, 428, 920, 42);
   // counter
   ctx.fillStyle = "#5d3a20";
   ctx.fillRect(200, 470, 880, 26);
@@ -175,9 +257,9 @@ function drawStoveAndPot(ctx, t) {
   ctx.ellipse(306, 446, 44, 10, 0, 0, Math.PI * 2);
   ctx.fill();
   // steam wisps
-  for (let i = 0; i < 3; i++) {
-    const ph = (t / 1400 + i * 0.33) % 1;
-    const sx = 306 + Math.sin(ph * 6 + i) * 12 - 14 + i * 14;
+  for (let i = 0; i < 5; i++) {
+    const ph = (t / 1400 + i * 0.2) % 1;
+    const sx = 306 + Math.sin(ph * 6 + i) * 12 - 22 + i * 11;
     const sy = 440 - ph * 70;
     ctx.fillStyle = `rgba(255,255,255,${0.35 * (1 - ph)})`;
     ctx.beginPath();
@@ -248,6 +330,29 @@ function drawRiceSack(ctx) {
   }
 }
 
+function drawFireflies(ctx, t) {
+  // drifting fireflies near the ground — the night feels alive.
+  const flies = [
+    [120, 640], [260, 690], [420, 660], [580, 700], [760, 660],
+    [900, 700], [1160, 640], [1230, 690], [60, 680], [700, 620],
+  ];
+  for (let i = 0; i < flies.length; i++) {
+    const [bx, by] = flies[i];
+    const x = bx + Math.sin(t / 900 + i * 2.1) * 14;
+    const y = by + Math.cos(t / 1100 + i * 1.3) * 8;
+    const tw = 0.5 + 0.5 * Math.sin(t / 300 + i * 2.7);
+    const glow = ctx.createRadialGradient(x, y, 1, x, y, 12);
+    glow.addColorStop(0, `rgba(190,255,120,${0.55 + 0.4 * tw})`);
+    glow.addColorStop(1, "rgba(190,255,120,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(x - 12, y - 12, 24, 24);
+    ctx.fillStyle = `rgba(220,255,150,${0.7 + 0.3 * tw})`;
+    ctx.beginPath();
+    ctx.arc(x, y, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
 export function drawScene(ctx, t) {
   drawSky(ctx, t);
   drawDistantTown(ctx);
@@ -256,4 +361,5 @@ export function drawScene(ctx, t) {
   drawStoveAndPot(ctx, t);
   drawShelfAndRadio(ctx);
   drawRiceSack(ctx);
+  drawFireflies(ctx, t);
 }
