@@ -7,7 +7,7 @@ export const GAME_TITLE = "Warung Senja: Lonceng si Kiki";
 export const OBJECTIVE = "Bantu Mbak Rara menemukan lonceng si Kiki sebelum malam turun.";
 
 export const INTRO_LINE =
-  "Rara: \u201cLonceng si Kiki hilang entah ke mana... tolong cari, ya? Dia takut gelap.\u201d";
+  "Rara: \u201cLonceng si Kiki hilang begitu saja... katanya, kalau lonceng kucing hilang, ada yang diam-diam meminjamnya.\u201d";
 
 export const HOTSPOTS = [
   {
@@ -39,7 +39,7 @@ export const HOTSPOTS = [
   },
 ];
 
-export const BELL = { x: 1092, y: 472, r: 34 };
+export const BELL = { x: 1092, y: 466, r: 40 };
 
 export const WIN_LINE =
   "Rara: \u201cKetemu! Lonceng si Kiki! Terima kasih — warung ini kembali ramai.\u201d";
