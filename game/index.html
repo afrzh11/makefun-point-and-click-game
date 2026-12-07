@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Warung Senja: Lonceng si Kiki</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1a1026; font-family: Georgia, "Times New Roman", serif; }
+  #stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; overflow: hidden; }
+  #game { display: block; width: 1280px; height: 720px; cursor: pointer; }
+  #topbar {
+    position: absolute; top: 0; left: 0; right: 0; height: 54px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 18px; color: #ffe9b0;
+    background: linear-gradient(rgba(20,10,30,0.85), rgba(20,10,30,0));
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  }
+  #topbar h1 { font-size: 22px; letter-spacing: 1px; }
+  #objective { font-size: 14px; font-style: italic; opacity: 0.95; }
+  #log {
+    position: absolute; top: 62px; left: 14px; width: 250px;
+    background: rgba(20,12,8,0.72); border: 1px solid rgba(255,214,120,0.45);
+    border-radius: 8px; padding: 10px 12px; color: #f4e3c2;
+  }
+  #log h2 { font-size: 13px; letter-spacing: 2px; color: #ffd678; margin-bottom: 6px; }
+  #log-list { list-style: none; font-size: 13px; line-height: 1.45; }
+  #log-list li { margin-bottom: 5px; }
+  #dialogue {
+    position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%);
+    width: 760px; min-height: 58px; padding: 12px 18px;
+    background: rgba(20,12,8,0.82); border: 1px solid #e8a34c; border-radius: 10px;
+    color: #fff3d6; font-size: 17px; line-height: 1.45;
+  }
+  #dialogue.pop { animation: pop 0.25s ease-out; }
+  @keyframes pop { from { transform: translateX(-50%) scale(0.97); } to { transform: translateX(-50%) scale(1); } }
+  #inventory {
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+    display: flex; gap: 12px; align-items: center;
+    background: rgba(20,12,8,0.78); border: 1px solid rgba(255,214,120,0.5);
+    border-radius: 10px; padding: 8px 14px;
+  }
+  #inventory .label { color: #ffd678; font-size: 13px; letter-spacing: 2px; }
+  #inventory .slot {
+    display: flex; align-items: center; gap: 8px; cursor: pointer;
+    background: #3a2a18; border: 1px solid #e8a34c; border-radius: 8px;
+    color: #ffe9b0; font-family: inherit; font-size: 14px; padding: 4px 12px 4px 6px;
+  }
+  #inventory .slot:hover { background: #54401f; }
+  #banner {
+    position: absolute; top: 200px; left: 50%; transform: translateX(-50%);
+    background: rgba(20,12,8,0.88); border: 2px solid #ffd678; border-radius: 12px;
+    padding: 22px 40px; text-align: center; color: #ffe9b0;
+  }
+  #banner h2 { font-size: 30px; color: #ffd678; margin-bottom: 8px; }
+  #banner p { font-size: 16px; }
+  #hint {
+    position: absolute; right: 14px; bottom: 16px; color: rgba(255,233,176,0.75);
+    font-size: 12px; font-style: italic; text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+  <div id="topbar">
+    <h1>Warung Senja: Lonceng si Kiki</h1>
+    <span id="objective"></span>
+  </div>
+  <div id="log">
+    <h2>CATATAN</h2>
+    <ul id="log-list"></ul>
+  </div>
+  <div id="dialogue"></div>
+  <div id="inventory"><span class="label">TAS</span></div>
+  <div id="banner" hidden>
+    <h2>&#127881; Lonceng Ketemu! &#127881;</h2>
+    <p>Si Kiki kembali berlonceng — warung senja pun ramai lagi.</p>
+  </div>
+  <div id="hint">Klik hotspot 1&ndash;3 &middot; tombol 1/2/3 juga bisa</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
